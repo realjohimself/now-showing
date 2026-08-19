@@ -1,0 +1,25 @@
+services:
+  now-showing:
+    build: .
+    image: now-showing:latest
+    container_name: now-showing
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+    # Joins the same Docker network as Nginx Proxy Manager on this host, so
+    # NPM can reach it by container name ("now-showing:3000") without
+    # publishing a host port at all.
+    networks:
+      - ngnx-proxy-manager_default
+
+    # Uncomment if you'd rather reach it directly over the LAN for testing,
+    # without going through NPM:
+    # ports:
+    #   - "8420:3000"
+
+networks:
+  ngnx-proxy-manager_default:
+    external: true

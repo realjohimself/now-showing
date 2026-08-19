@@ -1,0 +1,23 @@
+# Example compose file for running Now Showing from the published image,
+# rather than building it yourself. Copy this to docker-compose.yml (or
+# merge it into your existing stack), fill in the placeholders below, and
+# create a .env file from .env.example alongside it.
+#
+# Replace YOUR_GITHUB_USERNAME/YOUR_REPO with wherever this image actually
+# ends up published.
+
+services:
+  now-showing:
+    image: ghcr.io/YOUR_GITHUB_USERNAME/YOUR_REPO:latest
+    container_name: now-showing
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+    ports:
+      - "3000:3000"
+    # If you're running a reverse proxy (Nginx Proxy Manager, Traefik,
+    # Caddy, etc.), point it at this container's port 3000 instead of
+    # publishing the port directly - see README.md for details.
